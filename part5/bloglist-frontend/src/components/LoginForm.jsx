@@ -5,7 +5,7 @@ export default function LoginForm ({ handleLogin }) {
   const [password, setPassword] = useState('')
   const handleSubmit = (event) => {
     event.preventDefault()
-    handleLogin(username, password)
+    handleLogin({ username, password })
     setUsername('')
     setPassword('')
   }

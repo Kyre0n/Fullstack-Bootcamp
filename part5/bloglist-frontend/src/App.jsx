@@ -87,6 +87,15 @@ const App = () => {
     }
   }
 
+  const handleRemoveBlog = async (blogId) => {
+    try {
+      await blogService.remove(blogId)
+      setBlogs(previous => previous.filter(blog => blog.id !== blogId))
+    } catch (e) {
+      console.log(e)
+    }
+  }
+
   const blogsOrdenados = [...blogs].sort((a, b) => b.likes - a.likes)
 
   if (user === null) {
@@ -110,7 +119,7 @@ const App = () => {
       />
       {
         blogsOrdenados.map(blog =>
-          <Blog key={blog.id} blog={blog} handleUpdateLikes={handleUpdateLikes} />
+          <Blog key={blog.id} blog={blog} handleUpdateLikes={handleUpdateLikes} handleRemoveBlog={handleRemoveBlog} user={user} />
         )
       }
     </div>

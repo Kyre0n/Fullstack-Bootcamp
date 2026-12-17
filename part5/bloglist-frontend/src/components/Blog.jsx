@@ -1,5 +1,5 @@
 import Togglable from './Togglable'
-const Blog = ({ blog, handleUpdateLikes }) => {
+const Blog = ({ blog, handleUpdateLikes, handleRemoveBlog, user }) => {
   const blogStyle = {
     paddingTop: 10,
     paddingLeft: 2,
@@ -18,6 +18,12 @@ const Blog = ({ blog, handleUpdateLikes }) => {
     handleUpdateLikes(blogObject, blog.id)
   }
 
+  const handleRemove = () => {
+    if (window.confirm('Do you really want to remove this blog?')) { handleRemoveBlog(blog.id) }
+  }
+
+  const isOwner = user && blog.user && user.username === blog.user.username
+
   return (
 
     <div style={blogStyle}>
@@ -34,6 +40,7 @@ const Blog = ({ blog, handleUpdateLikes }) => {
         <div>
           {blog.user.name}
         </div>
+        {isOwner && <button onClick={handleRemove}>Remove</button>}
       </Togglable>
     </div>
   )

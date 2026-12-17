@@ -33,4 +33,15 @@ const update = (newObject, blogId) => {
   return request.then(response => response.data)
 }
 
-export default { getAll, create, update, setToken }
+const remove = (blogId) => {
+  const config = {
+    headers: {
+      Authorization: token
+    }
+  }
+  const route = `${baseUrl}/${blogId}`
+  const request = axios.delete(route, config)
+  return request.then(response => response.data)
+}
+
+export default { getAll, create, update, remove, setToken }
